@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Surya Murugesan — Software Engineer · Embedded Systems Engineer</title>
-    <!-- SEO & Social Meta -->
+    
     <meta name="description" content="Software & Embedded Systems Engineer — Java, Spring Boot, React, Embedded C, STM32, IoT. Portfolio with projects delivering measurable impact." />
     <meta name="robots" content="index,follow" />
     <meta property="og:title" content="Surya Murugesan — Portfolio" />
@@ -33,59 +33,83 @@
         emailjs.init("AxALtwSwsIIPWwyZI");
       })();
     </script>
-    <!-- Responsive navigation (hamburger) styles -->
+    
     <style>
-      /* Desktop: keep inline nav; hide hamburger */
-      .navbar{display:flex;align-items:center}
-      .nav-toggle{display:none !important;background:transparent;border:none;cursor:pointer;padding:8px;margin-left:auto}
+      
+      .navbar{
+        display:flex;
+        align-items:center;
+        position:fixed;
+        top:0;
+        left:0;
+        right:0;
+        padding:16px 24px;
+        background:rgba(10, 20, 40, 0.95);
+        backdrop-filter:blur(12px);
+        border-bottom:1px solid rgba(255,255,255,0.08);
+        box-shadow:0 8px 24px rgba(0,0,0,0.15);
+        z-index:1000;
+      }
+      .navbar nav{width:auto;margin-left:auto}
+      .nav-toggle{display:none !important;background:transparent;border:none;cursor:pointer;padding:8px;margin-left:auto;z-index:10005}
       .nav-toggle span{display:block;width:24px;height:3px;background:#6aa6ff;margin:6px 0;border-radius:3px;transition:transform .18s ease,opacity .18s ease}
+      .nav-links{list-style:none;display:flex;gap:20px;align-items:center;margin:0;padding:0}
+      .nav-links a{color:#ffffff;text-decoration:none;font-weight:600;transition:all 0.3s ease}
+      .nav-links a:hover{color:#2aa0ff}
 
-      /* Mobile + tablet: show hamburger and present menu as a centered grid (rows) */
       @media (max-width:1024px){
         .nav-toggle{display:flex !important;z-index:10005}
-        .navbar{position:relative}
-        /* hide default inline nav on small screens; show when .open */
-        .nav-links{display:none !important}
-    /* show menu as a flex column panel */
-    .navbar.open nav .nav-links{
-      display:flex !important;
-      flex-direction: column;
-      gap:10px;
-      padding:12px 14px;
-      border-radius:12px;
-      background:rgba(13,23,42,0.96);
-      border:1px solid rgba(59,130,246,0.08);
-      box-shadow:0 18px 44px rgba(0,0,0,0.36);
-      position:absolute;
-      top:100%;
-      left:12px;
-      right:12px;
-      margin-top:8px;
-      width:auto;
-      align-items:stretch;
-      z-index:10004;
-    }
-        .nav-links a{display:block;padding:12px 16px;margin:6px 0;border-radius:10px;color:#ffffff;font-weight:800;text-align:center;width:100%;box-sizing:border-box}
-        .navbar.open nav .nav-links a:hover{background:rgba(255,255,255,0.03);transform:none}
-        /* single-column guaranteed on small screens */
-        @media (max-width:520px){ .navbar.open nav .nav-links{flex-direction:column;} }
-        @media (max-width:360px){ .navbar.open nav .nav-links{flex-direction:column;} .nav-links a{width:100%} }
-        /* make the toggle lines bright when open for contrast */
+        .navbar{padding:14px 16px}
+        .navbar nav{position:relative}
+        
+        .nav-links{
+          display:none;
+          position:absolute;
+          top:calc(100% + 8px);
+          left:0;
+          right:0;
+          flex-direction:column;
+          gap:0;
+          padding:20px 16px;
+          background:rgba(13,23,42,0.98);
+          border:none;
+          border-bottom:1px solid rgba(59,130,246,0.15);
+          width:100%;
+          align-items:stretch;
+          z-index:9998;
+          margin:0;
+        }
+        
+        .navbar.open .nav-links{display:flex !important}
+        
+        .nav-links a{
+          display:block;
+          padding:16px 16px;
+          margin:0;
+          border-radius:8px;
+          color:#ffffff;
+          font-weight:700;
+          text-align:left;
+          width:100%;
+          box-sizing:border-box;
+          transition:all 0.2s ease;
+        }
+        
+        .nav-links a:hover{background:rgba(59,130,246,0.1);color:#66b2ff}
+        .nav-links a.active{color:#2aa0ff;background:rgba(59,130,246,0.08);border-left:3px solid #2aa0ff;padding-left:13px}
+        
         .navbar.open .nav-toggle span{background:#ffffff}
       }
 
       .navbar.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
       .navbar.open .nav-toggle span:nth-child(2){opacity:0}
       .navbar.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-      /* make button tappable area larger */
       .nav-toggle{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
     </style>
   <style>
-      /* Hero image: remove white glow and add orbit icons */
       .glare{display:none!important}
       .floating-panel.enhanced-photo{background:transparent!important}
       .floating-panel{overflow:visible!important;padding:0!important;background:transparent!important}
-      /* make the circular avatar scale with the layout using max-width and aspect-ratio */
       .photo-wrap{position:relative;max-width:320px;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:3px solid rgba(38,99,235,0.25);box-shadow:0 0 30px rgba(38,99,235,0.2)}
       @media(max-width:900px){.photo-wrap{max-width:240px}}
       @media(max-width:520px){.photo-wrap{max-width:200px}}
@@ -106,13 +130,10 @@
       }
       @keyframes orbitSpin{to{transform:rotate(360deg)}}
 
-      /* ensure hero photo scales to container */
       .hero-photo{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
 
-      /* Hide decorative glows on small screens to reduce clutter */
       @media(max-width:900px){ .glare,.blob,.dots,.petals{display:none!important} }
 
-      /* Global animated tech background */
       .tech-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
         radial-gradient(900px 420px at 14% -10%,rgba(38,99,235,0.14),transparent 60%),
         radial-gradient(700px 320px at 86% 0%,rgba(99,102,241,0.12),transparent 60%),
@@ -143,14 +164,11 @@
     </header>
     <div class="tech-bg" aria-hidden="true"></div>
 
-    <!-- Hero (Redesigned) -->
     <section class="hero hero-large">
       <div class="hero-card">
         <div class="hero-left">
-          <!-- <div class="top-badge" aria-label="Brand">Surya.dev</div> -->          
           <h2 class="hero-name">Surya Murugesan</h2>          
           <h4 class="hero-headline" aria-label="Roles">Software & Embedded System Engineer</h4>
-          <!-- <h2 class="hero-sub">I build reliable, production‑ready systems across web and embedded.</h2> -->
           <p class="hero-desc">Java, Spring Boot, React, Embedded C, STM32, IoT — focused on performance, clean code, and measurable results.</p>
           <div class="core-tech" aria-label="Core technologies">
             <span class="pill pill-orange">Java</span>
@@ -188,7 +206,6 @@
       </div>
     </section>
 
-    <!-- Skills band between hero and about -->
     <section class="skills-band">
       <div class="skills-band-inner">
         <div class="skills-marquee">
@@ -221,9 +238,7 @@
         </div>
       </div>
     <style>
-        /* Adaptive chip colors for skills-band
-           - Default tuned for dark backgrounds
-           - Add class "light" to .skills-band for light backgrounds */
+       
         .skills-band-inner { color: #e6eeff; }
         .skills-band .sb-item {
           background: rgba(255,255,255,0.12);
@@ -233,8 +248,6 @@
         }
         .skills-band .sb-item i { color: currentColor !important; }
         .skills-band .sb-item em { color: inherit; }
-        /* Optional light mode for skills-band background
-           Usage: <section class="skills-band light"> ... */
         .skills-band.light .sb-item {
           background: rgba(13,23,42,0.06);
           color: #0b2545;
@@ -244,7 +257,7 @@
         .skills-band.light .sb-item i { color: currentColor !important; }
       </style>
       <style>
-      /* Brand color chips for skills-band */
+      
       .skills-band .sb-item.sb-java{background:#ffe3c2;color:#7a3e00;border-color:#f1bf86}
       .skills-band .sb-item.sb-spring{background:#d8f8df;color:#0d855f;border-color:#b2edc5}
       .skills-band .sb-item.sb-react{background:#d9f6ff;color:#007a8a;border-color:#b6ecf6}
@@ -258,16 +271,15 @@
       .skills-band .sb-item.sb-windows{background:#e6f2ff;color:#2563eb;border-color:#cfe4ff}
       </style>
     </section>
+ -->
 
-
-    <!-- Animated Stats + Showreel -->
-    <!-- Showreel Modal -->
-    <div id="showreel-modal" class="modal">
+ 
+    <!-- <div id="showreel-modal" class="modal">
       <div class="modal-content">
         <span class="close-modal">&times;</span>
         <img id="modal-image" src="" alt="Showreel Preview" />
       </div>
-    </div>
+    </div> -->
 
     <!-- Interactive Skills -->
     <!-- <section class="skills-row">
@@ -282,19 +294,18 @@
       </div>
     </section> -->
 
-    <section id="about" class="section" aria-labelledby="about-title">
+    <!-- <section id="about" class="section" aria-labelledby="about-title">
       <h2 id="about-title">About Me</h2>
       <div class="about-grid one-col">
         <div class="about-column">
-          <!-- Rewritten About: concise, personal, fresher-friendly -->
           <p>I’m a hands‑on developer who enjoys building systems end‑to‑end—from STM32‑based devices and Modbus/BLE connectivity to Java/Spring Boot APIs and React frontends. I like turning requirements into robust, testable features and shipping work that users can rely on.</p>
           <p>As a fresher, I focus on measurable outcomes: improving response times, reducing manual steps, and writing code that is clean and maintainable. I’m targeting roles as a Software Engineer or Embedded Systems Engineer where I can contribute to real products and grow with a strong engineering team.</p>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <!-- Education Section (new) -->
-    <section id="education" class="section" aria-labelledby="edu-title">
+    <!-- <section id="education" class="section" aria-labelledby="edu-title">
       <h2 id="edu-title">Education</h2>
       <style>
         .edu-timeline{position:relative;padding-left:22px}
@@ -338,10 +349,10 @@
           </ul>
         </article>
       </div>
-    </section>
+    </section> -->
 
     <!-- Grouped Skills Section -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
+    <!-- <section id="skills" class="section" aria-labelledby="skills-title">
       <h2 id="skills-title">Skills</h2>
       <style>
         .skills-grid-compact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -353,9 +364,9 @@
         .level{padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:900;border:1px solid rgba(59,130,246,0.2);color:#cbd5e1}
       </style>
       <div class="skills-grid-compact">
-        <div class="skill-box">
+        <div class="skill-box"> -->
           <!-- <h3>Backend</h3> -->
-          <h3><i class="devicon-java-plain colored" aria-hidden="true"></i> Backend</h3>
+          <!-- <h3><i class="devicon-java-plain colored" aria-hidden="true"></i> Backend</h3>
           <div class="skill-row"><span class="skill-left"><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</span><span class="level">Advanced</span></div>
           <div class="skill-row"><span class="skill-left"><i class="devicon-spring-plain colored" aria-hidden="true"></i>Spring Boot</span><span class="level">Intermediate</span></div>
           <div class="skill-row"><span class="skill-left"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>REST APIs</span><span class="level">Advanced</span></div>
@@ -477,21 +488,122 @@
     <section id="projects" class="section" aria-labelledby="projects-title">
       <h2 id="projects-title">Featured Projects</h2>
       <style>
-        /* Featured project subtle emphasis */
+        #projects {
+          overflow: hidden;
+        }
         .featured { outline: 2px solid rgba(59,130,246,0.25); }
-        .project-actions { display:flex; gap:10px; margin-top:10px; }
-        .btn-dark { background: rgba(22,33,62,0.85); color:#cbd5e1; border:1px solid rgba(59,130,246,0.18); padding:8px 12px; border-radius:10px; text-decoration:none; font-weight:800; }
-        .btn-dark:hover { background: rgba(28,42,76,0.9); }
-        .project-points { padding-left: 18px; }
-        .badge-featured { display:inline-block; margin-bottom:8px; padding:6px 10px; font-weight:900; border-radius:999px; background:linear-gradient(135deg,#6aa6ff,#2663eb); color:#fff; font-size:0.8rem; }
+        .projects-grid {
+          display: flex;
+          gap: 16px;
+          overflow-x: auto;
+          overflow-y: hidden;
+          padding: 20px;
+          scroll-behavior: smooth;
+          align-items: center;
+        }
+        .projects-grid::-webkit-scrollbar {
+          height: 8px;
+        }
+        .projects-grid::-webkit-scrollbar-track {
+          background: rgba(255,255,255,0.06);
+          border-radius: 4px;
+        }
+        .projects-grid::-webkit-scrollbar-thumb {
+          background: rgba(59,130,246,0.3);
+          border-radius: 4px;
+        }
+        .projects-grid::-webkit-scrollbar-thumb:hover {
+          background: rgba(59,130,246,0.5);
+        }
+        .project-card {
+          position: relative;
+          height: 300px;
+          width: 260px;
+          flex: 0 0 260px;
+          border-radius: 16px;
+          overflow: hidden;
+          background: #071224;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          border: 1px solid rgba(59,130,246,0.1);
+        }
+        .project-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 16px 40px rgba(59,130,246,0.25);
+          border-color: rgba(59,130,246,0.3);
+        }
+        .project-image {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, #dceeff, #b9d8ff);
+        }
+        .project-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          transition: transform 0.3s ease;
+        }
+        .project-card:hover .project-image img {
+          transform: scale(1.05);
+        }
+        .project-content {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 20px;
+          background: linear-gradient(180deg, rgba(2,8,23,0) 0%, rgba(2,8,23,0.95) 100%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+        .project-card:hover .project-content {
+          opacity: 1;
+        }
+        .project-content h3 {
+          color: #fff;
+          font-size: 1rem;
+          margin: 0 0 8px 0;
+          font-weight: 700;
+        }
+        .project-points {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          font-size: 0.85rem;
+          color: rgba(255,255,255,0.9);
+        }
+        .project-points li {
+          margin-bottom: 4px;
+          line-height: 1.4;
+          padding-left: 12px;
+          position: relative;
+        }
+        .project-points li:before {
+          content: "•";
+          position: absolute;
+          left: 0;
+          color: rgba(59,130,246,0.8);
+        }
+        .badge-featured {
+          display: inline-block;
+          margin-bottom: 8px;
+          padding: 4px 10px;
+          font-weight: 700;
+          border-radius: 12px;
+          background: rgba(59,130,246,0.8);
+          color: #fff;
+          font-size: 0.75rem;
+        }
       </style>
       <div class="projects-grid">
-        <!-- Featured Project -->
         <div class="project-card featured" aria-label="Featured project">
           <div class="project-image">
             <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=250&fit=crop"
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
               alt="E-Commerce Platform UI preview"
+              loading="lazy"
             />
           </div>
           <div class="project-content">
@@ -501,19 +613,16 @@
               <li><strong>Problem:</strong> Slow pages and manual order processing hurt conversions.</li>
               <li><strong>Solution:</strong> Built a full‑stack platform with optimized pages, caching, and secure checkout.</li>
               <li><strong>Technologies:</strong> Java, Spring Boot, React, MySQL</li>
-              <li><strong>Impact:</strong> 30% faster loads, 20% higher order efficiency, secure auth & payments.</li>
             </ul>
-            <div class="project-actions">
-              <a class="btn-dark" href="#" aria-label="View code for E-Commerce">View Code</a>
-            </div>
           </div>
         </div>
 
         <div class="project-card">
           <div class="project-image">
             <img
-              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop"
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
               alt="Industrial Energy Monitoring UI"
+              loading="lazy"
             />
           </div>
           <div class="project-content">
@@ -522,19 +631,16 @@
               <li><strong>Problem:</strong> Lack of real‑time visibility into energy usage on the shop floor.</li>
               <li><strong>Solution:</strong> STM32‑based data acquisition with Modbus RTU, BLE, and MQTT to cloud.</li>
               <li><strong>Technologies:</strong> STM32F446RE, Modbus RTU, USB485, BLE33, ThingsBoard</li>
-              <li><strong>Impact:</strong> Real‑time monitoring, actionable dashboards, reduced manual data collection.</li>
             </ul>
-            <div class="project-actions">
-              <a class="btn-dark" href="#" aria-label="View code for Energy Monitoring">View Code</a>
-            </div>
           </div>
         </div>
 
         <div class="project-card">
           <div class="project-image">
             <img
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=250&fit=crop"
+              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
               alt="Coal Mine Safety System UI"
+              loading="lazy"
             />
           </div>
           <div class="project-content">
@@ -543,11 +649,43 @@
               <li><strong>Problem:</strong> Worker safety risks due to delayed hazard detection.</li>
               <li><strong>Solution:</strong> Embedded sensor network with alerts, GPS tracking, and on‑device logic.</li>
               <li><strong>Technologies:</strong> Embedded C, Sensors, GPS, IoT</li>
-              <li><strong>Impact:</strong> Faster hazard response and improved situational awareness.</li>
             </ul>
-            <div class="project-actions">
-              <a class="btn-dark" href="#" aria-label="View code for Coal Mine Safety">View Code</a>
-            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=80"
+              alt="SVSGO Rapid Clone"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-content">
+            <h3>SVSGO Rapid Clone</h3>
+            <ul class="project-points">
+              <li><strong>Problem:</strong> Need for a fast, scalable ride-sharing platform similar to major services.</li>
+              <li><strong>Solution:</strong> Developed a full-featured ride-sharing application with real-time tracking and booking system.</li>
+              <li><strong>Technologies:</strong> Java, Spring Boot, React, MySQL, GPS Integration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
+              alt="Document Generator"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-content">
+            <h3>Document Generator</h3>
+            <ul class="project-points">
+              <li><strong>Problem:</strong> Manual document creation is time-consuming and error-prone.</li>
+              <li><strong>Solution:</strong> Built an automated document generation tool that creates professional documents from templates.</li>
+              <li><strong>Technologies:</strong> Java, Spring Boot, React, PDF Generation</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -619,30 +757,28 @@
         <button type="submit">Send Message</button>
         <div id="contactStatus" role="status" aria-live="polite" style="margin-top:8px;color:#cbd5e1;"></div>
       </form>
-    </section>
-    <script>
-      // Navbar: add shadow on scroll and update active link based on section in view
+    </section> -->
+    <!-- <script>
       (function(){
         const navbar = document.querySelector('.navbar');
         const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
         const navToggle = document.querySelector('.nav-toggle');
         const primaryMenu = document.getElementById('primary-menu');
         if (navToggle && primaryMenu){
-          // Do not attach a second toggle handler here — the initNav() script adds the
-          // primary open/close behavior and manages inline display for mobile/tablet.
-          // We keep nav link click closure to ensure links close the menu in all cases.
           navToggle.setAttribute('aria-expanded','false');
           navLinks.forEach(a => a.addEventListener('click', (e)=>{
             e.preventDefault();
-            navbar.classList.remove('open');
-            navToggle.setAttribute('aria-expanded','false');
-            const menu = document.querySelector('.navbar nav .nav-links');
-            if (menu) menu.style.setProperty('display', 'none', 'important');
+            if (window.innerWidth <= 1024) {
+              navbar.classList.remove('open');
+              navToggle.setAttribute('aria-expanded','false');
+            }
             const href = a.getAttribute('href');
             if (href && href.startsWith('#')) {
               const target = document.querySelector(href);
               if (target) {
-                target.scrollIntoView({behavior: 'smooth', block: 'start'});
+                const headerOffset = 90;
+                const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                window.scrollTo({top: elementPosition - headerOffset, behavior: 'smooth'});
               }
             }
           }));
@@ -655,7 +791,6 @@
         window.addEventListener('scroll', onScroll, {passive: true});
         onScroll();
 
-        // Scroll spy
         const sections = navLinks
           .map(a => ({ id: a.getAttribute('href').slice(1), el: null, a }))
           .filter(x => x.id);
@@ -671,7 +806,6 @@
         sections.forEach(s => s.el && obs.observe(s.el));
       })();
 
-      // Interactive skills: toggle active state
       document.querySelectorAll('.skill').forEach(function(btn){
         btn.addEventListener('click', function(){
           document.querySelectorAll('.skill').forEach(function(b){ b.classList.remove('active'); });
@@ -679,7 +813,6 @@
         });
       });
 
-      // Animated stats: animate when visible
       (function(){
         function animateStats(){
           const stats = document.querySelectorAll('.stat-number');
@@ -720,6 +853,28 @@
         if (el) obs.observe(el);
       })();
 
+      const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+      projectCards.forEach(function(card){
+        card.addEventListener('mouseenter', function(){
+          projectCards.forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+        });
+        card.addEventListener('click', function(event){
+          event.stopPropagation();
+          projectCards.forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
+      const projectGrid = document.querySelector('.projects-grid');
+      if (projectGrid) {
+        projectGrid.addEventListener('mouseleave', function(){
+          projectCards.forEach(c => c.classList.remove('active'));
+        });
+      }
+
+
       document
         .getElementById("contactForm")
         .addEventListener("submit", function (event) {
@@ -747,9 +902,9 @@
             }
           );
         });
-    </script>
+    </script> -->
 
-    <script>
+    <!-- <script>
       (function(){
         function initNav(){
           const btn = document.querySelector('.nav-toggle');
@@ -757,40 +912,16 @@
           const menu = document.getElementById('primary-menu');
           if(!btn || !navbar || !menu) return;
 
-          function removeInlineFallback(){
-            menu.style.removeProperty('display');
-            menu.style.removeProperty('flex-direction');
-            menu.style.removeProperty('opacity');
-          }
-
           function closeMenu(){
             navbar.classList.remove('open');
-            navbar.classList.remove('nav-debug');
             btn.setAttribute('aria-expanded','false');
             btn.setAttribute('aria-label','Open navigation');
-            // debug
-            console.log('nav: closeMenu()');
-            // remove inline fallback styles (use !important to override CSS)
-            menu.style.setProperty('display','none','important');
-            menu.style.setProperty('flex-direction','row','important');
-            menu.classList.remove('nav-open-debug');
           }
 
           function openMenu(){
             navbar.classList.add('open');
-            navbar.classList.add('nav-debug');
             btn.setAttribute('aria-expanded','true');
             btn.setAttribute('aria-label','Close navigation');
-            // debug
-            console.log('nav: openMenu()');
-            // fallback inline style for small screens (ensures visibility if CSS specificity blocks)
-            if(window.innerWidth <= 1024){
-              menu.style.setProperty('display','flex','important');
-              menu.style.setProperty('flex-direction','column','important');
-              menu.style.setProperty('opacity','1','important');
-              // debug helper to show menu boundaries if still hidden
-              menu.classList.add('nav-open-debug');
-            }
           }
 
           function toggleMenu(e){
@@ -802,32 +933,15 @@
             }
           }
 
-          // bind events
           btn.addEventListener('click', toggleMenu);
-          // Keep the nav open until the user explicitly toggles it. Previously we closed
-          // the menu on any outside click which caused accidental hiding while the user
-          // interacts with the page. We now only close on explicit actions (toggle, Escape,
-          // or when resizing to desktop).
-          // (Removed outside-click close handler to prevent accidental hiding.)
-
-          // Allow closing the menu with Escape for convenience
-          document.addEventListener('keydown', function(e){
-            if (e.key === 'Escape') closeMenu();
+          document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+          document.addEventListener('click', function(e){
+            if (window.innerWidth <= 1024 && !navbar.contains(e.target)) closeMenu();
           });
-          /* Keep the nav open when a link is clicked so users can jump between sections
-             without reopening the menu. If you want to close only for specific links,
-             add a class 'close-on-click' to those <a> elements and I can wire that behavior. */
-          // menu.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
-          window.addEventListener('resize', function(){ if(window.innerWidth > 1024) { closeMenu(); removeInlineFallback(); } });
+          window.addEventListener('resize', function(){ if(window.innerWidth > 1024) closeMenu(); });
 
-          // initial accessible state
           btn.setAttribute('aria-expanded','false');
           btn.setAttribute('aria-label','Open navigation');
-
-          // ensure mobile gets hidden initially
-          if(window.innerWidth <= 1024){
-            menu.style.setProperty('display','none','important');
-          }
         }
 
         if(document.readyState === 'loading'){
@@ -838,4 +952,492 @@
       })();
     </script>
   </body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surya Murugesan — Software Engineer</title>
+<meta name="description" content="Software Engineer — Java, Spring Boot, React, Docker, PostgreSQL, IoT & AI." />
+<meta name="robots" content="index,follow" />
+<meta property="og:title" content="Surya Murugesan — Portfolio" />
+<meta property="og:description" content="Software Engineer. Java, Spring Boot, React, Docker, PostgreSQL, IoT & AI." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Surya Murugesan" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function () { emailjs.init("AxALtwSwsIIPWwyZI"); })();
+</script>
+<link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+<div class="spine" aria-hidden="true"></div>
+
+<header class="navbar">
+  <div class="logo"><span class="dot"></span>surya@dev<span style="color:var(--text-dim)">:~$</span></div>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <nav>
+    <ul class="nav-links" id="primary-menu">
+      <li><a href="#about"><span class="idx">01</span>About</a></li>
+      <li><a href="#education"><span class="idx">02</span>Education</a></li>
+      <li><a href="#skills"><span class="idx">03</span>Skills</a></li>
+      <li><a href="#experience"><span class="idx">04</span>Experience</a></li>
+      <li><a href="#projects"><span class="idx">05</span>Projects</a></li>
+      <li><a href="#certifications"><span class="idx">06</span>Certs</a></li>
+      <li><a href="#contact"><span class="idx">07</span>Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <div class="hero-kicker">system.boot — engineer profile loaded</div>
+      <h1 class="hero-name">Surya <span class="glow">Murugesan</span></h1>
+      <div class="hero-role">Software Engineer</div>
+      <p class="hero-desc">I build reliable systems <strong>end-to-end</strong> — from Java Spring Boot microservices and IoT/MQTT communication to React interfaces and cloud deployment. Focused on performance, clean code, and measurable results.</p>
+      <div class="pinout" aria-label="Core technologies">
+        <span class="pin c-java">Java</span>
+        <span class="pin c-c">Python</span>
+        <span class="pin c-react">React</span>
+        <span class="pin c-spring">Spring Boot</span>
+        <span class="pin c-stm">Docker</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn primary">▸ Contact Me</a>
+        <a href="SURYAM_SOFTWARE_DEVELOPER.pdf" class="btn outline" download>⬇ Resume</a>
+      </div>
+    </div>
+    <div class="hero-scope">
+      <div class="scope-frame">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="scope-photo-wrap">
+          <img src="profile1.png" alt="Surya Murugesan" />
+        </div>
+        <span class="scope-tag">// software engineer · 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="signal-bar" aria-hidden="true">
+  <div class="signal-track">
+    <span><i class="devicon-java-plain colored"></i>Java</span>
+    <span><i class="devicon-python-plain colored"></i>Python</span>
+    <span><i class="devicon-spring-plain colored"></i>Spring Boot</span>
+    <span><i class="devicon-react-original colored"></i>React</span>
+    <span><i class="devicon-docker-plain colored"></i>Docker</span>
+    <span><i class="devicon-mysql-plain colored"></i>MySQL</span>
+    <span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+    <span><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
+    <span><i class="devicon-redis-plain colored"></i>Redis</span>
+    <span><i class="devicon-nodejs-plain colored"></i>REST API</span>
+    <span><i class="devicon-git-plain colored"></i>Git</span>
+    <span><i class="devicon-github-original"></i>GitHub</span>
+    <span><i class="devicon-linux-plain"></i>Linux</span>
+    <span><i class="devicon-java-plain colored"></i>Java</span>
+    <span><i class="devicon-python-plain colored"></i>Python</span>
+    <span><i class="devicon-spring-plain colored"></i>Spring Boot</span>
+    <span><i class="devicon-react-original colored"></i>React</span>
+    <span><i class="devicon-docker-plain colored"></i>Docker</span>
+    <span><i class="devicon-mysql-plain colored"></i>MySQL</span>
+    <span><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+    <span><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
+    <span><i class="devicon-redis-plain colored"></i>Redis</span>
+    <span><i class="devicon-nodejs-plain colored"></i>REST API</span>
+    <span><i class="devicon-git-plain colored"></i>Git</span>
+    <span><i class="devicon-github-original"></i>GitHub</span>
+    <span><i class="devicon-linux-plain"></i>Linux</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U1 // about</div>
+      <h2 class="section-title">Profile</h2>
+    </div>
+    <div class="panel" data-tag="readme.md">
+      <div class="about-body">
+        <p>I'm a hands-on Software Engineer who enjoys building systems end-to-end — from Java Spring Boot microservices and IoT/MQTT communication with ThingsBoard to React frontends and Docker-based cloud deployment. I like turning requirements into robust, testable features and shipping work that users can rely on.</p>
+        <p>I focus on measurable outcomes: improving real-time data handling, cutting operational workload, and writing code that is clean and maintainable. I contribute to real products across backend, frontend, and IoT, and I'm continuing to grow with a strong engineering team at Phytec Embedded.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U2 // education</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-rail">
+      <div class="edu-node">
+        <div class="edu-card">
+          <div class="edu-top">
+            <span class="edu-degree">Master of Computer Applications (MCA)</span>
+            <span class="edu-dates">2025 · CGPA 7.5</span>
+          </div>
+          <div class="edu-school">Rathinam Technical Campus, Coimbatore, India</div>
+          <div class="edu-label">Key Learnings</div>
+          <ul class="edu-points">
+            <li>Software Engineering principles</li>
+            <li>Java and Spring Boot backend development</li>
+            <li>IoT systems and cloud integration</li>
+            <li>System Design &amp; Object-Oriented Programming</li>
+          </ul>
+        </div>
+      </div>
+      <div class="edu-node">
+        <div class="edu-card">
+          <div class="edu-top">
+            <span class="edu-degree">Bachelor of Computer Applications (BCA)</span>
+            <span class="edu-dates">2022 · CGPA 7.23</span>
+          </div>
+          <div class="edu-school">Sri Kaliswari College, Sivakasi, India</div>
+          <div class="edu-label">Key Learnings</div>
+          <ul class="edu-points">
+            <li>Operating Systems concepts</li>
+            <li>Data Structures and Algorithms</li>
+            <li>Programming fundamentals</li>
+            <li>Database basics and core CS foundations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U3 // skills</div>
+      <h2 class="section-title">Component Stack</h2>
+      <div class="section-sub">modules grouped by function</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-module" data-ref="R1">
+        <h3><i class="devicon-java-plain colored"></i>Languages</h3>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-java-plain colored"></i>Java</span><span class="sk-level adv">Advanced</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-python-plain colored"></i>Python</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-javascript-plain colored"></i>JavaScript</span><span class="sk-level mid">Intermediate</span></div>
+      </div>
+      <div class="skill-module" data-ref="R2">
+        <h3><i class="devicon-react-original colored"></i>Frontend</h3>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-react-original colored"></i>React</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-react-original colored"></i>React Native</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-html5-plain colored"></i>HTML / CSS</span><span class="sk-level adv">Advanced</span></div>
+      </div>
+      <div class="skill-module" data-ref="R3">
+        <h3><i class="devicon-spring-plain colored"></i>Backend</h3>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-spring-plain colored"></i>Java Spring Boot</span><span class="sk-level adv">Advanced</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-nodejs-plain colored"></i>REST APIs</span><span class="sk-level adv">Advanced</span></div>
+        <div class="sk-row"><span class="sk-name">Microservices</span><span class="sk-level mid">Intermediate</span></div>
+      </div>
+      <div class="skill-module" data-ref="R4">
+        <h3><i class="devicon-mysql-plain colored"></i>Database</h3>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-mysql-plain colored"></i>MySQL</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-mongodb-plain colored"></i>MongoDB</span><span class="sk-level beg">Beginner</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-redis-plain colored"></i>Redis</span><span class="sk-level beg">Beginner</span></div>
+      </div>
+      <div class="skill-module" data-ref="R5">
+        <h3><i class="devicon-docker-plain colored"></i>DevOps</h3>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-docker-plain colored"></i>Docker</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-git-plain colored"></i>Git / GitHub</span><span class="sk-level adv">Advanced</span></div>
+        <div class="sk-row"><span class="sk-name"><i class="devicon-linux-plain"></i>Linux</span><span class="sk-level mid">Intermediate</span></div>
+      </div>
+      <div class="skill-module" data-ref="R6">
+        <h3><i class="devicon-amazonwebservices-plain colored"></i>IoT &amp; AI</h3>
+        <div class="sk-row"><span class="sk-name">ThingsBoard</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name">MQTT</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name">Generative AI / Claude API</span><span class="sk-level mid">Intermediate</span></div>
+      </div>
+      <div class="skill-module" data-ref="R7">
+        <h3><i class="devicon-git-plain colored"></i>Concepts</h3>
+        <div class="sk-row"><span class="sk-name">System Design</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name">Data Structures &amp; Algorithms</span><span class="sk-level mid">Intermediate</span></div>
+        <div class="sk-row"><span class="sk-name">OOP</span><span class="sk-level adv">Advanced</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U4 // experience</div>
+      <h2 class="section-title">Signal Log</h2>
+    </div>
+
+    <div class="exp-switch" role="tablist" aria-label="Experience Tabs">
+      <button class="active" role="tab" aria-selected="true" id="tab-exp" data-target="exp-list">CH1 · Experience</button>
+      <button role="tab" aria-selected="false" id="tab-intern" data-target="intern-list">CH2 · Internship</button>
+    </div>
+
+    <div id="exp-list" class="exp-node" role="tabpanel" aria-labelledby="tab-exp">
+      <div class="exp-entry">
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-meta">
+          <span class="co">Phytec Embedded Pvt Ltd</span>
+          <span>Bengaluru, India</span>
+          <span>July 2025 – Present</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Engineered and deployed backend microservices using Java Spring Boot, REST APIs, and Docker, improving real-time data handling by 40%.</li>
+          <li>Architected MQTT-based IoT communication modules with ThingsBoard, enabling telemetry processing and device management for 50+ connected devices.</li>
+          <li>Delivered a full-stack web application using Java Spring Boot and React with MySQL, REST APIs, and Nginx SSL cloud deployment, cutting operational workload by 70%.</li>
+          <li>Collaborated with hardware and cloud teams to implement microservice architecture with Docker and PostgreSQL, improving system performance by 35%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="intern-list" class="exp-node" role="tabpanel" aria-labelledby="tab-intern" hidden>
+      <div class="exp-entry">
+        <div class="exp-role">Embedded Systems Intern</div>
+        <div class="exp-meta">
+          <span class="co">Phytec Embedded Pvt. Ltd</span>
+          <span>Bengaluru, India</span>
+          <span>Jul 2024 – Aug 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Hands-on with STM32F446RE microcontroller: SPI, UART, GPIO, Timers, ADC, PWM; integrated LCDs, 7-segment displays, keypads, and sensors; built a Real-Time Industrial Energy Monitoring System using STM32F446RE, Modbus RTU, USB485, BLE33, and RuggedBoard A5D2X, enabling MQTT publishing to ThingsBoard.</li>
+          <li>Enhanced system performance by 30% via a finite-state-machine based Modbus RTU optimization, ensuring reliable real-time data transmission and monitoring.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U5 // projects</div>
+      <h2 class="section-title">Builds</h2>
+      <div class="section-sub">scroll to see more →</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="proj-scroll">
+      <article class="proj-card">
+        <div class="proj-media">
+          <span class="proj-num">P01</span>
+          <span class="proj-badge">Featured</span>
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80" alt="Real-Time Rapido Clone ride-hailing app preview" loading="lazy" />
+        </div>
+        <div class="proj-body">
+          <h3>Real-Time Rapido Clone</h3>
+          <div class="proj-line"><b>Problem</b>Needed a cross-platform ride-hailing app with secure auth and live tracking.</div>
+          <div class="proj-line"><b>Solution</b>Built driver-passenger matching and live GPS tracking via WebSocket and Google Maps API, with OTP login and JWT auth cutting unauthorized access by 30% and supporting 100+ concurrent ride requests.</div>
+          <div class="proj-tech">React Native · Java Spring Boot · PostgreSQL · WebSocket · Google Maps API</div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-media">
+          <span class="proj-num">P02</span>
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80" alt="AI Documentation Generator preview" loading="lazy" />
+        </div>
+        <div class="proj-body">
+          <h3>AI Documentation Generator</h3>
+          <div class="proj-line"><b>Problem</b>Manual technical documentation from code was slow and inconsistent.</div>
+          <div class="proj-line"><b>Solution</b>Built an AI-powered generator with FastAPI and Claude API, auto-generating structured docs and cutting documentation time by 60%; async pipeline via Celery/Redis handled 50+ concurrent requests, with Mermaid.js/PlantUML auto-generating diagrams.</div>
+          <div class="proj-tech">FastAPI · Python · Claude API · Celery · Redis · PostgreSQL · Docker</div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-media">
+          <span class="proj-num">P03</span>
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="E-Commerce Platform UI preview" loading="lazy" />
+        </div>
+        <div class="proj-body">
+          <h3>E-Commerce Platform</h3>
+          <div class="proj-line"><b>Problem</b>Slow pages and manual order processing hurt conversions.</div>
+          <div class="proj-line"><b>Solution</b>Built a full-stack platform with optimized pages, caching, and secure checkout.</div>
+          <div class="proj-tech">Java · Spring Boot · React · MySQL</div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-media">
+          <span class="proj-num">P04</span>
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Industrial Energy Monitoring UI" loading="lazy" />
+        </div>
+        <div class="proj-body">
+          <h3>Industrial Energy Monitoring</h3>
+          <div class="proj-line"><b>Problem</b>Lack of real-time visibility into energy usage on the shop floor.</div>
+          <div class="proj-line"><b>Solution</b>STM32-based data acquisition with Modbus RTU, BLE, and MQTT to cloud.</div>
+          <div class="proj-tech">STM32F446RE · Modbus RTU · USB485 · BLE33 · ThingsBoard</div>
+        </div>
+      </article>
+
+      <!-- <article class="proj-card">
+        <div class="proj-media">
+          <span class="proj-num">P05</span>
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80" alt="Document Generator" loading="lazy" />
+        </div>
+        <div class="proj-body">
+          <h3>Document Generator</h3>
+          <div class="proj-line"><b>Problem</b>Manual document creation is time-consuming and error-prone.</div>
+          <div class="proj-line"><b>Solution</b>Built an automated document generation tool that creates professional documents from templates.</div>
+          <div class="proj-tech">Java · Spring Boot · React · PDF Generation</div>
+        </div>
+      </article> -->
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U6 // certifications</div>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-module" data-ref="C1">
+        <h3>Core Java and J2EE</h3>
+        <div class="sk-row"><span class="sk-name">Accord Info Matrix</span></div>
+      </div>
+      <div class="skill-module" data-ref="C2">
+        <h3>Career Essentials in Software Development</h3>
+        <div class="sk-row"><span class="sk-name">Microsoft &amp; LinkedIn</span></div>
+      </div>
+      <div class="skill-module" data-ref="C3">
+        <h3>Claude 101 · Claude Code in Action · Intro to Claude Cowork</h3>
+        <div class="sk-row"><span class="sk-name">Anthropic</span></div>
+      </div>
+      <div class="skill-module" data-ref="C4">
+        <h3>AI Concepts for Developers and Technology Professionals</h3>
+        <div class="sk-row"><span class="sk-name">&nbsp;</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="designator">U7 // contact</div>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <p style="max-width:560px;">Feel free to reach out to me via email or connect on LinkedIn. I am always open to discussing new projects, opportunities, or collaborations.</p>
+    <div class="contact-note" aria-live="polite">// avg reply time: 24–48h</div>
+
+    <div class="contact-layout">
+      <div class="panel" data-tag="pinout.json">
+        <div class="pin-list">
+          <div class="pin-row"><span class="pk">Email</span><span class="pv"><a href="mailto:suryadeveloper079@gmail.com">suryadeveloper079@gmail.com</a></span></div>
+          <div class="pin-row"><span class="pk">Phone</span><span class="pv"><a href="tel:+919360233836">+91 93602 33836</a></span></div>
+          <div class="pin-row"><span class="pk">LinkedIn</span><span class="pv"><a href="https://www.linkedin.com/in/surya-murugesan-72a86b208" target="_blank" rel="noopener noreferrer">surya-murugesan-72a86b208</a></span></div>
+          <div class="pin-row"><span class="pk">GitHub</span><span class="pv"><a href="https://github.com/SuryaDeveloper079" target="_blank" rel="noopener noreferrer">SuryaDeveloper079</a></span></div>
+          <div class="pin-row"><span class="pk">Location</span><span class="pv">Coimbatore, Tamil Nadu, India</span></div>
+        </div>
+      </div>
+
+      <form class="contact-form panel" id="contactForm" data-tag="send.msg" aria-label="Contact form">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your.email@example.com" required />
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your message here..." required></textarea>
+        <button type="submit" class="btn primary">▸ Send Message</button>
+        <div id="contactStatus" role="status" aria-live="polite" style="font-family:var(--mono);font-size:.8rem;color:var(--trace);"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Surya Murugesan — built line by line.</div>
+</footer>
+
+<script>
+(function(){
+  const navbar = document.querySelector('.navbar');
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const navToggle = document.querySelector('.nav-toggle');
+
+  navToggle.addEventListener('click', function(){
+    const open = navbar.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') navbar.classList.remove('open'); });
+  document.addEventListener('click', e=>{
+    if (window.innerWidth<=760 && !navbar.contains(e.target)) navbar.classList.remove('open');
+  });
+
+  navLinks.forEach(a=>a.addEventListener('click', function(e){
+    e.preventDefault();
+    navbar.classList.remove('open');
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target){
+      const y = target.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({top:y, behavior:'smooth'});
+    }
+  }));
+
+  function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY>8); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const sections = navLinks.map(a=>({id:a.getAttribute('href').slice(1), a})).filter(s=>s.id);
+  sections.forEach(s=>s.el = document.getElementById(s.id));
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px', threshold:0.01});
+  sections.forEach(s=>s.el && obs.observe(s.el));
+
+  // experience tabs
+  const tabs = Array.from(document.querySelectorAll('.exp-switch button'));
+  const panes = { 'exp-list': document.getElementById('exp-list'), 'intern-list': document.getElementById('intern-list') };
+  tabs.forEach(btn=>btn.addEventListener('click', ()=>{
+    tabs.forEach(b=>{b.classList.remove('active'); b.setAttribute('aria-selected','false');});
+    btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+    Object.values(panes).forEach(p=>{ p.hidden = true; });
+    const id = btn.getAttribute('data-target');
+    panes[id].hidden = false;
+  }));
+
+  // contact form (emailjs)
+  document.getElementById('contactForm').addEventListener('submit', function(event){
+    event.preventDefault();
+    const serviceID = 'service_jah6mk7';
+    const templateID = 'template_atq49mh';
+    const publicKey = 'AxALtwSwsIIPWwyZI';
+    const templateParams = { from_name: this.name.value, from_email: this.email.value, message: this.message.value };
+    emailjs.send(serviceID, templateID, templateParams, publicKey).then(
+      ()=>{ const s=document.getElementById('contactStatus'); if(s) s.textContent='Message sent — I typically reply within 24–48 hours.'; this.reset(); },
+      (err)=>{ const s=document.getElementById('contactStatus'); if(s) s.textContent='Sending failed. Please try again or email me directly.'; console.error('EmailJS error:', err); }
+    );
+  });
+})();
+</script>
+</body>
 </html>
